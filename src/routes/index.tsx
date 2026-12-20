@@ -9,7 +9,6 @@ import { MusicProvider } from "@/components/anniversary/Music";
 import { PreWeddingFilm } from "@/components/anniversary/PreWeddingFilm";
 import { Varmala } from "@/components/anniversary/Varmala";
 import { WeddingHighlights } from "@/components/anniversary/WeddingHighlights";
-import { media } from "@/config/media";
 
 const title = "Khushboo ❤️ Shekhar — One Month of Forever";
 const description =
@@ -39,7 +38,7 @@ function Index() {
         <LoveStory />
         <PreWeddingFilm />
         <Varmala />
-        {media.weddingFilms.length > 0 && <WeddingHighlights />}
+        <WeddingHighlights />
         <Gallery />
         <BridalLetter />
         <Finale />

@@ -32,6 +32,14 @@ export const site = {
 
   wedding: {
     title: "The Day We Became One",
+    emptyFilm: "The wedding highlights film has not been added to the project yet.",
+  },
+
+  video: {
+    errorTitle: "This film could not be loaded",
+    errorMessage:
+      "Check your connection and try again. If it still fails, the video may be missing from the deployed site or use an unsupported format.",
+    retry: "Reload & try again",
   },
 
   gallery: {

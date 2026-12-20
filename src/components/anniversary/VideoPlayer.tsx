@@ -1,13 +1,14 @@
 import { useCallback, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { Maximize2, Play } from "lucide-react";
 import type { Film } from "@/config/media";
+import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { useMusic } from "./Music";
 import { SmartImage } from "./SmartImage";
 
 export type VideoPlayerHandle = { play: () => void };
 
-type Status = "idle" | "playing" | "unavailable";
+type Status = "idle" | "playing" | "error";
 
 /**
  * Cinematic film player: a large thumbnail with a custom play button that
@@ -35,16 +36,17 @@ export function VideoPlayer({
     setStatus("idle");
   }
 
-  const play = useCallback(() => {
+  const play = useCallback((reload = false) => {
     const video = videoRef.current;
     if (!video) return;
     document.querySelectorAll("video").forEach((other) => {
       if (other !== video) other.pause();
     });
+    if (reload) video.load();
     setStatus("playing");
     video.play().catch((error: unknown) => {
       if (error instanceof DOMException && error.name === "AbortError") return;
-      setStatus("unavailable");
+      setStatus("error");
     });
   }, []);
 
@@ -97,7 +99,7 @@ export function VideoPlayer({
         }}
         onError={() => {
           onStopped();
-          setStatus((current) => (current === "playing" ? "unavailable" : current));
+          setStatus("error");
         }}
       />
 
@@ -113,7 +115,7 @@ export function VideoPlayer({
           {status === "idle" ? (
             <button
               type="button"
-              onClick={play}
+              onClick={() => play()}
               aria-label={`Play ${film.title}`}
               className="absolute inset-0 grid place-items-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold"
             >
@@ -128,16 +130,18 @@ export function VideoPlayer({
               className="fade-in absolute inset-0 grid place-items-center bg-noir/60 px-6 text-center"
             >
               <div>
-                <p className="font-script text-4xl text-gold-soft sm:text-5xl">Coming soon</p>
+                <p className="font-script text-4xl text-gold-soft sm:text-5xl">
+                  {site.video.errorTitle}
+                </p>
                 <p className="mt-3 font-sans text-sm tracking-wide text-noir-foreground/80">
-                  This film is being added — please check back shortly.
+                  {site.video.errorMessage}
                 </p>
                 <button
                   type="button"
-                  onClick={play}
+                  onClick={() => play(true)}
                   className="mt-5 rounded-full border border-gold/60 px-5 py-2 font-sans text-xs uppercase tracking-[0.25em] text-gold-soft transition-colors hover:bg-gold hover:text-primary-foreground"
                 >
-                  Try again
+                  {site.video.retry}
                 </button>
               </div>
             </div>
