@@ -8,8 +8,8 @@
  *        public/images/hero | prewedding | varmala | wedding | gallery
  *        public/videos/prewedding | varmala | wedding
  *        public/music
- *   2. Point the "src" (or "poster") below at it. Paths start with "/"
- *      and leave out the word "public".
+ *   2. Point the "src" (or "poster") below at it. Local paths start with "/"
+ *      and leave out the word "public"; film sources may be embed URLs.
  *
  * Only media files verified in public/ are listed below.
  */
@@ -29,7 +29,7 @@ export type Film = {
   id: string;
   title: string;
   description: string;
-  /** The MP4 file. */
+  /** The video player URL. */
   src: string;
   /** The thumbnail shown before the film plays. */
   poster: string;
@@ -110,7 +110,7 @@ export const media = {
     id: "prewedding-film",
     title: "Pre-Wedding Film",
     description: "The days before forever began.",
-    src: "/videos/prewedding/prewedding-film.mp4",
+    src: "https://www.youtube.com/embed/wSinImqcPFc",
     poster: "/images/prewedding/prewedding-palace-portrait.jpg",
   } satisfies Film,
 
@@ -120,7 +120,7 @@ export const media = {
       id: "varmala",
       title: "The Varmala",
       description: "The garlands, the smiles and the moment everyone cheered.",
-      src: "/videos/varmala/varmala.mp4",
+      src: "https://www.youtube.com/embed/vN7roYWvVkE",
       poster: "/images/varmala/varmala-03.jpg",
     } satisfies Film,
     photos: [

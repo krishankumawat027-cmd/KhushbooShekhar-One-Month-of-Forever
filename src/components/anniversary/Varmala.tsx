@@ -5,7 +5,7 @@ import { Lightbox } from "./Lightbox";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { SmartImage } from "./SmartImage";
-import { VideoPlayer } from "./VideoPlayer";
+import { YouTubePlayer } from "./YouTubePlayer";
 
 export function Varmala() {
   const [open, setOpen] = useState<number | null>(null);
@@ -17,7 +17,7 @@ export function Varmala() {
 
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <VideoPlayer film={film} />
+          <YouTubePlayer film={film} />
           <p className="mt-8 text-center font-sans text-xs uppercase tracking-[0.35em] text-gold-deep">
             {film.title}
           </p>

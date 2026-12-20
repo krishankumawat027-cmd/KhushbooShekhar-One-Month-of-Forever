@@ -2,7 +2,7 @@ import { media } from "@/config/media";
 import { site } from "@/config/site";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
-import { VideoPlayer } from "./VideoPlayer";
+import { YouTubePlayer } from "./YouTubePlayer";
 
 export function PreWeddingFilm() {
   return (
@@ -21,7 +21,7 @@ export function PreWeddingFilm() {
         tone="dark"
       />
       <Reveal className="mx-auto max-w-6xl">
-        <VideoPlayer film={media.preWeddingFilm} />
+        <YouTubePlayer film={media.preWeddingFilm} />
       </Reveal>
     </section>
   );
