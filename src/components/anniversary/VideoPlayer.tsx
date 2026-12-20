@@ -12,8 +12,7 @@ type Status = "idle" | "playing" | "error";
 
 /**
  * Cinematic film player: a large thumbnail with a custom play button that
- * turns into the real video, with playback controls and full screen.
- * The video file is not downloaded until someone presses play.
+ * keeps the video ready with metadata and playback controls.
  */
 export function VideoPlayer({
   film,
@@ -85,9 +84,9 @@ export function VideoPlayer({
         ref={videoRef}
         src={film.src}
         poster={film.poster}
-        preload="none"
+        preload="metadata"
         playsInline
-        controls={status === "playing"}
+        controls
         aria-label={film.title}
         className="absolute inset-0 h-full w-full bg-noir object-contain"
         onPlay={onStarted}
@@ -104,7 +103,9 @@ export function VideoPlayer({
       />
 
       {status !== "playing" && (
-        <div className="absolute inset-0">
+        <div
+          className={cn("absolute inset-x-0 top-0", status === "error" ? "bottom-0" : "bottom-12")}
+        >
           <SmartImage
             src={film.poster}
             alt={`${film.title} thumbnail`}

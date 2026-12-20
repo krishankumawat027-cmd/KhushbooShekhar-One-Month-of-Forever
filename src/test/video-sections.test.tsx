@@ -22,6 +22,12 @@ describe("video sections", () => {
       </MusicProvider>,
     );
 
+    const video = screen.getByLabelText(media.preWeddingFilm.title);
+    expect(video).toHaveAttribute("controls");
+    expect(video).toHaveAttribute("playsinline");
+    expect(video).toHaveAttribute("preload", "metadata");
+    expect(video).toHaveAttribute("poster", media.preWeddingFilm.poster);
+
     fireEvent.click(screen.getByRole("button", { name: `Play ${media.preWeddingFilm.title}` }));
 
     expect(await screen.findByText(site.video.errorTitle)).toBeVisible();
